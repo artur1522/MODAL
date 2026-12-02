@@ -106,7 +106,7 @@
     .progress-fill { width: 0; height: 100%; border-radius: inherit; transition: width .32s ease; }
     .result-summary { margin: 13px 0 0; color: #7f90a1; font-size: 11px; }
     .divider { height: 1px; margin: 21px 0 17px; background: var(--border); }
-    .capture-button { width: 100%; min-height: 44px; border-color: rgba(56,217,169,.25); color: #c5f8e5; background: linear-gradient(100deg, rgba(38,180,146,.15), rgba(65,217,232,.1)); }
+    .capture-button { width: auto; min-height: 39px; border-color: rgba(56,217,169,.25); color: #c5f8e5; background: linear-gradient(100deg, rgba(38,180,146,.15), rgba(65,217,232,.1)); }
     .capture-button:hover { border-color: rgba(56,217,169,.5); background: linear-gradient(100deg, rgba(38,180,146,.23), rgba(65,217,232,.16)); }
     .capture-button:disabled { cursor: not-allowed; opacity: .42; transform: none; }
     .error-message { margin: 12px 0 0; padding: 10px 12px; border: 1px solid rgba(255,123,131,.2); border-radius: 9px; color: #ffabb0; background: rgba(255,123,131,.07); font-size: 12px; }
@@ -120,8 +120,91 @@
     .loading-error { margin-top: 12px !important; color: #ff9da5 !important; }
     footer { margin-top: 20px; color: #617182; text-align: center; font-size: 11px; }
 
+    .app { width: min(1320px, calc(100% - 48px)); padding-top: 28px; }
+    header { padding: 14px 18px; border: 1px solid var(--border); border-radius: 16px; background: rgba(15,23,33,.72); backdrop-filter: blur(18px); }
+    .header-tools { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
+    .brand-mark { width: 48px; height: 48px; border-radius: 15px; }
+    .model-chip { border-color: rgba(56,217,169,.22); color: #b7f4df; }
+    .model-chip::before { background: var(--green); }
+    .model-chip.loading::before { background: #f7b955; box-shadow: 0 0 10px rgba(247,185,85,.55); animation: pulse 1.5s infinite; }
+    .model-chip.error::before { background: var(--danger); box-shadow: none; }
+    .perf-chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 999px; color: #9fb0c0; background: rgba(255,255,255,.025); font-size: 11px; white-space: nowrap; }
+    .perf-chip strong { color: var(--cyan); font-weight: 700; }
+    .theme-button { min-height: 34px; padding: 6px 10px; }
+    .workspace { grid-template-columns: minmax(0, 1.45fr) minmax(320px, .7fr); gap: 20px; }
+    .card { position: relative; overflow: hidden; padding: 24px; border-color: rgba(190,213,233,.12); background: linear-gradient(145deg, rgba(20,30,42,.86), rgba(13,21,30,.82)); backdrop-filter: blur(18px); }
+    .card::before { position: absolute; top: 0; left: 24px; right: 24px; height: 1px; content: ""; background: linear-gradient(90deg, transparent, rgba(65,217,232,.28), transparent); }
+    .stage { border-radius: 14px; background-color: #080d13; }
+    .stage::before, .stage::after { position: absolute; z-index: 3; width: 22px; height: 22px; content: ""; pointer-events: none; }
+    .stage::before { top: 12px; left: 12px; border-top: 1px solid rgba(65,217,232,.6); border-left: 1px solid rgba(65,217,232,.6); }
+    .stage::after { right: 12px; bottom: 12px; border-right: 1px solid rgba(65,217,232,.6); border-bottom: 1px solid rgba(65,217,232,.6); }
+    .stage-corner { position: absolute; z-index: 3; top: 12px; right: 12px; width: 22px; height: 22px; border-top: 1px solid rgba(65,217,232,.6); border-right: 1px solid rgba(65,217,232,.6); pointer-events: none; }
+    .stage-corner-bottom { position: absolute; z-index: 3; bottom: 12px; left: 12px; width: 22px; height: 22px; border-bottom: 1px solid rgba(65,217,232,.6); border-left: 1px solid rgba(65,217,232,.6); pointer-events: none; }
+    .camera-status { top: 17px; left: 17px; }
+    .live-chip { backdrop-filter: blur(10px); }
+    .upload-row { align-items: center; flex-wrap: wrap; }
+    .camera-controls { display: flex; gap: 8px; }
+    .button-primary { border-color: rgba(65,217,232,.3); color: #c8fbff; background: linear-gradient(110deg, rgba(20,179,198,.22), rgba(65,217,232,.1)); }
+    .button-primary:hover { border-color: rgba(65,217,232,.6); background: rgba(65,217,232,.18); }
+    .button-danger { color: #ffb1b7; border-color: rgba(255,123,131,.2); }
+    .button svg { flex: 0 0 auto; }
+    .section-kicker { margin: 0 0 12px; color: #78899a; font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .session-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 0 0 21px; }
+    .stat-card { min-width: 0; padding: 12px 13px; border: 1px solid var(--border); border-radius: 12px; background: rgba(7,13,20,.36); }
+    .stat-label { display: block; margin-bottom: 5px; color: #8191a1; font-size: 10px; }
+    .stat-value { display: block; overflow: hidden; color: #e5eef5; font-size: 16px; font-weight: 650; text-overflow: ellipsis; white-space: nowrap; }
+    .stat-value.tabular { font-variant-numeric: tabular-nums; }
+    .recent-activity { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: -5px 0 16px; color: #78899a; font-size: 11px; }
+    .recent-activity strong { overflow: hidden; color: #aab9c7; font-weight: 500; text-overflow: ellipsis; white-space: nowrap; }
+    .recent-time { color: #718295; font-variant-numeric: tabular-nums; }
+    .result-content { min-height: 190px; }
+    .result-empty { min-height: 180px; }
+    .results-list { gap: 16px; }
+    .result-title { align-items: center; }
+    .result-name { min-width: 0; }
+    .result-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .instance-badge { padding: 2px 7px; border: 1px solid var(--border); border-radius: 999px; color: #91a2b2; background: rgba(255,255,255,.035); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .result-percent { min-width: 42px; text-align: right; font-variant-numeric: tabular-nums; }
+    .progress-track { height: 6px; background: rgba(133,155,177,.13); }
+    .divider { margin: 18px 0 15px; }
+    .capture-button { font-size: 13px; }
+    .loading-box { background: rgba(17,25,35,.9); backdrop-filter: blur(18px); }
+
+    [data-theme="light"] {
+      color-scheme: light;
+      --bg: #edf3f7;
+      --panel: #fff;
+      --panel-soft: #f5f8fa;
+      --border: rgba(53,76,96,.14);
+      --muted: #64788a;
+      --text: #152433;
+    }
+    [data-theme="light"] body { background: radial-gradient(ellipse at 18% 0%, rgba(35,177,190,.12), transparent 34rem), #edf3f7; color: var(--text); }
+    [data-theme="light"] header, [data-theme="light"] .card { background: rgba(255,255,255,.82); box-shadow: 0 16px 42px rgba(32,54,74,.08); }
+    [data-theme="light"] .card { border-color: rgba(53,76,96,.14); }
+    [data-theme="light"] .card-heading h2, [data-theme="light"] .result-name, [data-theme="light"] .stat-value { color: #1c2d3d; }
+    [data-theme="light"] .subtitle, [data-theme="light"] .hint, [data-theme="light"] .control-label, [data-theme="light"] .section-kicker { color: #617487; }
+    [data-theme="light"] .stage { border-color: rgba(53,76,96,.17); background-color: #e5edf2; }
+    [data-theme="light"] .tabs { background: #f1f5f8; }
+    [data-theme="light"] .tab { color: #52677a; }
+    [data-theme="light"] .tab[aria-selected="true"] { color: #086d78; background: rgba(20,179,198,.12); }
+    [data-theme="light"] .button { color: #33495b; background-color: rgba(32,54,74,.045); }
+    [data-theme="light"] .button-primary { color: #087683; background: rgba(20,179,198,.12); }
+    [data-theme="light"] .button-danger { color: #b33e4a; }
+    [data-theme="light"] .stat-card { background: rgba(235,242,247,.7); }
+    [data-theme="light"] .stat-label, [data-theme="light"] .recent-activity { color: #667b8e; }
+    [data-theme="light"] .recent-activity strong { color: #33495b; }
+    [data-theme="light"] .instance-badge { color: #506579; background: rgba(30,55,76,.04); }
+    [data-theme="light"] .result-percent { color: #364d60; }
+    [data-theme="light"] .progress-track { background: rgba(53,76,96,.12); }
+    [data-theme="light"] .result-empty { color: #718396; border-color: rgba(53,76,96,.2); }
+    [data-theme="light"] .result-empty strong { color: #33495b; }
+    [data-theme="light"] footer { color: #718396; }
+
     @media (max-width: 760px) {
-      .app { width: min(560px, calc(100% - 28px)); padding-top: 24px; }
+      .app { width: min(720px, calc(100% - 28px)); padding-top: 20px; }
+      header { align-items: flex-start; }
+      .header-tools { gap: 7px; }
       .workspace { grid-template-columns: 1fr; }
       .card { padding: 18px; }
       .stage { min-height: 220px; }
@@ -129,11 +212,18 @@
       .result-empty { min-height: 170px; }
     }
     @media (max-width: 430px) {
-      header { align-items: flex-start; }
+      .app { width: calc(100% - 20px); }
+      header { flex-direction: column; }
+      .header-tools { justify-content: flex-start; }
       .model-chip { padding: 6px 8px; font-size: 10px; }
       .subtitle { max-width: 220px; }
       .upload-row { align-items: flex-start; flex-direction: column; }
       .upload-row .button { width: 100%; }
+      .camera-controls { width: 100%; }
+      .camera-controls .button { flex: 1; width: auto; }
+      .session-stats { gap: 6px; }
+      .stat-card { padding: 10px 9px; }
+      .stat-value { font-size: 14px; }
     }
   </style>
 </head>
@@ -157,7 +247,14 @@
           <p class="subtitle">Reconocimiento visual en tiempo real</p>
         </div>
       </div>
-      <div class="model-chip">COCO-SSD · TensorFlow.js</div>
+      <div class="header-tools">
+        <div class="model-chip loading" id="modelStatus" role="status">Cargando modelo…</div>
+        <div class="perf-chip"><strong id="fpsValue" class="tabular-nums">0 FPS</strong><span>· Navegador</span></div>
+        <button class="button theme-button" id="themeButton" type="button" aria-label="Cambiar a tema claro">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+          <span id="themeLabel">Tema claro</span>
+        </button>
+      </div>
     </header>
 
     <section class="workspace" aria-label="Detector de objetos">
@@ -175,6 +272,8 @@
           <video id="video" autoplay muted playsinline aria-label="Vista de la cámara"></video>
           <img id="photo" alt="Imagen seleccionada para detectar objetos" hidden>
           <canvas id="overlay" aria-hidden="true"></canvas>
+          <span class="stage-corner" aria-hidden="true"></span>
+          <span class="stage-corner-bottom" aria-hidden="true"></span>
           <div class="placeholder" id="placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="12" cy="12" r="3"/><path d="m7 5 1-2h8l1 2"/></svg>
             <strong>Iniciando cámara…</strong>
@@ -185,9 +284,22 @@
         <input class="upload-input" id="fileInput" type="file" accept="image/*">
         <div class="upload-row">
           <p class="hint" id="sourceHint">Apunta la cámara hacia los objetos que quieras detectar.</p>
+          <div class="camera-controls" id="cameraControls">
+            <button class="button button-primary" id="cameraToggleButton" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h8L18 7h2a1 1 0 0 1 1 1v10H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span>Encender cámara</span>
+            </button>
+            <button class="button" id="switchCameraButton" type="button" aria-label="Cambiar cámara" title="Cambiar cámara">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.4-3"/></svg>
+            </button>
+          </div>
           <button class="button" id="chooseImageButton" type="button" hidden>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
             Elegir imagen
+          </button>
+          <button class="button capture-button" id="captureButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
+            Capturar evidencia
           </button>
         </div>
         <div class="confidence">
@@ -203,9 +315,16 @@
 
       <article class="card">
         <div class="card-heading">
-          <h2>Predicciones</h2>
-          <span class="step">02 / SALIDA</span>
+          <h2>Detecciones en vivo</h2>
+          <span class="step">02 / ANÁLISIS</span>
         </div>
+        <p class="section-kicker">Resumen de sesión</p>
+        <div class="session-stats" aria-label="Resumen de la sesión">
+          <div class="stat-card"><span class="stat-label">Detecciones</span><strong class="stat-value tabular" id="totalDetections">0</strong></div>
+          <div class="stat-card"><span class="stat-label">Mayor confianza</span><strong class="stat-value tabular" id="topConfidence">—</strong></div>
+          <div class="stat-card"><span class="stat-label">Clases activas</span><strong class="stat-value tabular" id="activeClasses">0</strong></div>
+        </div>
+        <div class="recent-activity"><span>Actividad reciente</span><strong id="recentDetection">Aún sin detecciones</strong><time class="recent-time" id="recentTime">—</time></div>
         <div class="result-content" id="resultContent">
           <div class="result-empty" id="resultEmpty">
             <div>
@@ -216,12 +335,7 @@
           </div>
           <div class="results-list" id="resultsList" hidden></div>
         </div>
-        <div class="divider"></div>
-        <button class="button capture-button" id="captureButton" type="button" disabled>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h3l1.5-2h7L17 7h3a1 1 0 0 1 1 1v11H3V8a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>
-          Capturar evidencia
-        </button>
-        <p class="result-summary" id="resultSummary">La evidencia incluye la imagen y sus cajas de detección.</p>
+        <p class="result-summary" id="resultSummary">Las puntuaciones representan la confianza estimada por COCO-SSD.</p>
       </article>
     </section>
     <footer>Detección ejecutada localmente en tu navegador · Modelo COCO-SSD</footer>
@@ -255,7 +369,6 @@
         clock: "Reloj", vase: "Jarrón", scissors: "Tijeras", "teddy bear": "Oso de peluche",
         "hair drier": "Secador de pelo", toothbrush: "Cepillo de dientes"
       };
-      const colors = ["#41d9e8", "#38d9a9", "#a78bfa", "#f7b955", "#f47fa5", "#68a7ff", "#d0e76a", "#fb8d5d"];
       const video = document.getElementById("video");
       const photo = document.getElementById("photo");
       const overlay = document.getElementById("overlay");
@@ -277,16 +390,77 @@
       const loadingTitle = document.getElementById("loadingTitle");
       const loadingMessage = document.getElementById("loadingMessage");
       const loadingSpinner = document.getElementById("loadingSpinner");
+      const modelStatus = document.getElementById("modelStatus");
+      const fpsValue = document.getElementById("fpsValue");
+      const cameraControls = document.getElementById("cameraControls");
+      const cameraToggleButton = document.getElementById("cameraToggleButton");
+      const switchCameraButton = document.getElementById("switchCameraButton");
+      const themeButton = document.getElementById("themeButton");
+      const themeLabel = document.getElementById("themeLabel");
+      const totalDetections = document.getElementById("totalDetections");
+      const topConfidence = document.getElementById("topConfidence");
+      const activeClasses = document.getElementById("activeClasses");
+      const recentDetection = document.getElementById("recentDetection");
+      const recentTime = document.getElementById("recentTime");
 
       let model = null;
       let stream = null;
       let mode = "camera";
+      let facingMode = "environment";
+      let cameraStarting = false;
       let imageReady = false;
       let busy = false;
       let animationFrame = 0;
       let rawPredictions = [];
       let lastPredictions = [];
       let lastDetectionAt = 0;
+      let fpsFrames = 0;
+      let fpsWindowStart = performance.now();
+      let lastActivitySignature = "";
+
+      function updateCameraControls() {
+        const active = Boolean(stream);
+        const label = cameraToggleButton.querySelector("span");
+        cameraToggleButton.setAttribute("aria-pressed", String(active));
+        cameraToggleButton.classList.toggle("button-danger", active);
+        cameraToggleButton.classList.toggle("button-primary", !active);
+        cameraToggleButton.disabled = cameraStarting;
+        label.textContent = cameraStarting ? "Iniciando…" : active ? "Apagar cámara" : "Encender cámara";
+        switchCameraButton.disabled = !active;
+      }
+
+      function updateFps() {
+        fpsFrames += 1;
+        const now = performance.now();
+        const elapsed = now - fpsWindowStart;
+        if (elapsed >= 800) {
+          fpsValue.textContent = Math.round(fpsFrames * 1000 / elapsed) + " FPS";
+          fpsFrames = 0;
+          fpsWindowStart = now;
+        }
+      }
+
+      function updateSessionSummary(predictions) {
+        totalDetections.textContent = String(predictions.length);
+        const best = predictions.reduce((current, item) => !current || item.score > current.score ? item : current, null);
+        topConfidence.textContent = best ? Math.round(best.score * 100) + "%" : "—";
+        const classes = new Set(predictions.map(item => item.class));
+        activeClasses.textContent = String(classes.size);
+        const signature = predictions.map(item => item.class).sort().join("|");
+        if (signature !== lastActivitySignature) {
+          lastActivitySignature = signature;
+          if (predictions.length) {
+            const counts = new Map();
+            predictions.forEach(item => counts.set(item.class, (counts.get(item.class) || 0) + 1));
+            const recentClass = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
+            recentDetection.textContent = translations[recentClass[0]] || recentClass[0];
+            recentTime.textContent = new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          } else {
+            recentDetection.textContent = "Sin objetos en el umbral";
+            recentTime.textContent = new Date().toLocaleTimeString("es", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+          }
+        }
+      }
 
       function setError(message) {
         inputError.textContent = message;
@@ -309,6 +483,7 @@
         video.hidden = !usingCamera;
         photo.hidden = usingCamera || !imageReady;
         cameraStatus.hidden = !usingCamera || !stream;
+        cameraControls.hidden = !usingCamera;
         chooseImageButton.hidden = usingCamera;
         document.getElementById("sourceHint").textContent = usingCamera
           ? "Apunta la cámara hacia los objetos que quieras detectar."
@@ -332,17 +507,20 @@
         context.clearRect(0, 0, overlay.width, overlay.height);
         rawPredictions = [];
         lastPredictions = [];
+        updateSessionSummary([]);
       }
 
       async function startCamera() {
-        if (stream || mode !== "camera") return;
+        if (stream || cameraStarting || mode !== "camera") return;
         if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
           setError("Este navegador no permite acceder a la cámara. Usa una versión reciente de Chrome, Edge o Firefox.");
           placeholder.querySelector("strong").textContent = "Cámara no disponible";
           return;
         }
+        cameraStarting = true;
+        updateCameraControls();
         try {
-          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+          stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: facingMode } }, audio: false });
           if (mode !== "camera") {
             stream.getTracks().forEach(track => track.stop());
             stream = null;
@@ -353,8 +531,10 @@
           cameraStatus.hidden = false;
           placeholder.hidden = true;
           captureButton.disabled = false;
+          updateCameraControls();
           if (model) detectLoop();
         } catch (error) {
+          if (stream) stream.getTracks().forEach(track => track.stop());
           stream = null;
           const denied = error && (error.name === "NotAllowedError" || error.name === "PermissionDeniedError");
           setError(denied
@@ -362,6 +542,9 @@
             : "No se pudo iniciar la cámara. Comprueba que esté conectada y que ninguna otra aplicación la esté usando.");
           placeholder.hidden = false;
           placeholder.querySelector("strong").textContent = denied ? "Permiso de cámara denegado" : "No se pudo iniciar la cámara";
+        } finally {
+          cameraStarting = false;
+          updateCameraControls();
         }
       }
 
@@ -373,6 +556,9 @@
         video.srcObject = null;
         cameraStatus.hidden = true;
         cancelAnimationFrame(animationFrame);
+        updateCameraControls();
+        captureButton.disabled = true;
+        if (mode === "camera") placeholder.hidden = false;
       }
 
       function getSource() {
@@ -398,16 +584,17 @@
         const threshold = Number(slider.value) / 100;
         rawPredictions = predictions;
         const visible = predictions.filter(item => item.score >= threshold);
-        visible.forEach((item, index) => {
+        visible.forEach(item => {
           const [x, y, boxWidth, boxHeight] = item.bbox;
-          const color = colors[index % colors.length];
+          const color = item.score > .8 ? "#38d9a9" : item.score >= .55 ? "#f7b955" : "#41d9e8";
           const label = (translations[item.class] || item.class) + " " + Math.round(item.score * 100) + "%";
           const fontSize = Math.max(13, Math.min(20, width / 42));
           context.font = "600 " + fontSize + "px system-ui, sans-serif";
           const textWidth = context.measureText(label).width;
           const labelHeight = fontSize + 12;
-          const labelWidth = textWidth + 18;
-          const labelY = Math.max(0, y - labelHeight);
+          const labelWidth = Math.min(width, textWidth + 18);
+          const labelX = Math.max(0, Math.min(x, width - labelWidth));
+          const labelY = y >= labelHeight ? y - labelHeight : Math.max(0, Math.min(height - labelHeight, y + boxHeight));
           const radius = Math.max(4, fontSize * .28);
 
           context.lineWidth = Math.max(2, width / 400);
@@ -416,13 +603,15 @@
           context.roundRect(x, y, boxWidth, boxHeight, radius);
           context.stroke();
 
-          context.fillStyle = color;
+          context.fillStyle = "rgba(7, 17, 24, .86)";
           context.beginPath();
-          context.roundRect(x, labelY, labelWidth, labelHeight, [radius, radius, 0, 0]);
+          context.roundRect(labelX, labelY, labelWidth, labelHeight, radius);
           context.fill();
-          context.fillStyle = "#071116";
+          context.fillStyle = color;
+          context.fillRect(labelX, labelY, Math.max(3, width / 240), labelHeight);
+          context.fillStyle = "#f4fbff";
           context.textBaseline = "middle";
-          context.fillText(label, x + 9, labelY + labelHeight / 2);
+          context.fillText(label, labelX + 9, labelY + labelHeight / 2, Math.max(0, labelWidth - 16));
         });
         lastPredictions = visible;
         renderResults(visible);
@@ -430,6 +619,7 @@
 
       function renderResults(predictions) {
         resultsList.replaceChildren();
+        updateSessionSummary(predictions);
         if (!predictions.length) {
           resultEmpty.innerHTML = '<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="7"/><path d="m16 16 4 4M8 11h6"/></svg><strong>Sin objetos sobre el umbral</strong>Prueba bajando la confianza mínima.</div>';
           resultEmpty.hidden = false;
@@ -437,18 +627,25 @@
           captureButton.disabled = !(mode === "camera" ? Boolean(stream && video.videoWidth) : imageReady);
           return;
         }
-        const bestByClass = new Map();
+        const groupedByClass = new Map();
         predictions.forEach(item => {
-          if (!bestByClass.has(item.class) || item.score > bestByClass.get(item.class).score) bestByClass.set(item.class, item);
+          const group = groupedByClass.get(item.class);
+          if (!group) groupedByClass.set(item.class, { best: item, count: 1 });
+          else {
+            group.count += 1;
+            if (item.score > group.best.score) group.best = item;
+          }
         });
-        [...bestByClass.values()].sort((a, b) => b.score - a.score).forEach((item, index) => {
+        [...groupedByClass.entries()].sort((a, b) => b[1].best.score - a[1].best.score).forEach(([className, group], index) => {
+          const item = group.best;
           const percent = Math.round(item.score * 100);
-          const color = colors[index % colors.length];
+          const color = item.score > .8 ? "#38d9a9" : item.score >= .55 ? "#f7b955" : "#41d9e8";
           const row = document.createElement("div");
           row.className = "result-item";
-          row.innerHTML = '<div class="result-title"><span class="result-name"><span class="result-swatch"></span><span class="result-label"></span></span><span class="result-percent"></span></div><div class="progress-track"><div class="progress-fill"></div></div>';
+          row.innerHTML = '<div class="result-title"><span class="result-name"><span class="result-swatch"></span><span class="result-label"></span><span class="instance-badge"></span></span><span class="result-percent tabular-nums"></span></div><div class="progress-track"><div class="progress-fill"></div></div>';
           row.querySelector(".result-swatch").style.background = color;
-          row.querySelector(".result-label").textContent = translations[item.class] || item.class;
+          row.querySelector(".result-label").textContent = translations[className] || className;
+          row.querySelector(".instance-badge").textContent = "x" + group.count;
           row.querySelector(".result-percent").textContent = percent + "%";
           const fill = row.querySelector(".progress-fill");
           fill.style.background = "linear-gradient(90deg, " + color + ", " + color + "aa)";
@@ -468,6 +665,7 @@
         busy = true;
         try {
           const predictions = await model.detect(getSource());
+          updateFps();
           if (mode === "camera" && stream) drawPredictions(predictions);
           else if (mode === "image" && imageReady) drawPredictions(predictions);
         } catch (error) {
@@ -485,6 +683,8 @@
           if (!window.tf || !window.cocoSsd) throw new Error("No se pudieron cargar las bibliotecas de TensorFlow.js desde la CDN.");
           await tf.ready();
           model = await cocoSsd.load({ base: "lite_mobilenet_v2" });
+          modelStatus.classList.remove("loading");
+          modelStatus.textContent = "COCO-SSD listo";
           loadingOverlay.classList.add("hidden");
           if (mode === "camera") startCamera();
           else if (imageReady) detectLoop();
@@ -494,6 +694,9 @@
           loadingTitle.textContent = "No se pudo cargar el modelo";
           loadingMessage.textContent = "Comprueba tu conexión a internet y recarga la página.";
           loadingMessage.classList.add("loading-error");
+          modelStatus.classList.remove("loading");
+          modelStatus.classList.add("error");
+          modelStatus.textContent = "Modelo no disponible";
         }
       }
 
@@ -549,6 +752,32 @@
 
       cameraTab.addEventListener("click", () => setSource("camera"));
       imageTab.addEventListener("click", () => setSource("image"));
+      cameraToggleButton.addEventListener("click", () => {
+        if (stream) {
+          stopCamera();
+          clearOverlay();
+          placeholder.querySelector("strong").textContent = "Cámara apagada";
+          placeholder.querySelector("span").textContent = "Enciéndela o selecciona una imagen para comenzar";
+          updateEmptyState("Cámara apagada");
+        } else {
+          placeholder.querySelector("strong").textContent = "Iniciando cámara…";
+          placeholder.querySelector("span").textContent = "Permite el acceso a la cámara para comenzar";
+          startCamera();
+        }
+      });
+      switchCameraButton.addEventListener("click", async () => {
+        if (!stream) return;
+        stopCamera();
+        facingMode = facingMode === "environment" ? "user" : "environment";
+        placeholder.querySelector("strong").textContent = "Cambiando cámara…";
+        await startCamera();
+      });
+      themeButton.addEventListener("click", () => {
+        const light = document.documentElement.dataset.theme !== "light";
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        themeLabel.textContent = light ? "Tema oscuro" : "Tema claro";
+        themeButton.setAttribute("aria-label", light ? "Cambiar a tema oscuro" : "Cambiar a tema claro");
+      });
       chooseImageButton.addEventListener("click", () => fileInput.click());
       fileInput.addEventListener("change", event => {
         const file = event.target.files && event.target.files[0];
@@ -562,6 +791,7 @@
       });
       captureButton.addEventListener("click", captureEvidence);
       window.addEventListener("beforeunload", stopCamera);
+      updateCameraControls();
       loadModel();
     })();
   </script>
